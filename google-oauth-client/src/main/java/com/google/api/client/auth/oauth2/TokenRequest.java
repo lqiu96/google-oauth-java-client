@@ -36,8 +36,9 @@ import java.util.Collection;
  * OAuth 2.0 request for an access token as specified in <a
  * href="http://tools.ietf.org/html/rfc6749#section-4">Obtaining Authorization</a>.
  *
- * <p>Call {@link #execute()} to execute the request and use the returned {@link TokenResponse}. On
- * error, it will instead throw {@link TokenResponseException}.
+ * <p>Call {@link #execute()} to execute the request and use the returned {@link
+ * com.google.api.client.auth.oauth2.TokenResponse TokenResponse}. On error, it will instead throw
+ * {@link TokenResponseException}.
  *
  * <p>Implementation is not thread-safe.
  *
@@ -161,7 +162,7 @@ public class TokenRequest extends GenericData {
    *
    * <p>This HTTP request execute interceptor is guaranteed to be the last execute interceptor
    * before the request is executed, and after any execute interceptor set by the {@link
-   * #getRequestInitializer()}.
+   * TokenRequest#getRequestInitializer()}.
    *
    * <p>Overriding is only supported for the purpose of calling the super implementation and
    * changing the return type, but nothing else.
@@ -234,7 +235,10 @@ public class TokenRequest extends GenericData {
     return this;
   }
 
-  /** Returns the response class. Must be a subclass of {@link TokenResponse}. */
+  /**
+   * Returns the response class. Must be a subclass of {@link
+   * com.google.api.client.auth.oauth2.TokenResponse TokenResponse}.
+   */
   public final Class<? extends TokenResponse> getResponseClass() {
     return responseClass;
   }
@@ -253,7 +257,8 @@ public class TokenRequest extends GenericData {
   /**
    * Executes request for an access token, and returns the HTTP response.
    *
-   * <p>To execute and parse the response to {@link TokenResponse}, instead use {@link #execute()}.
+   * <p>To execute and parse the response to {@link com.google.api.client.auth.oauth2.TokenResponse
+   * TokenResponse}, instead use {@link #execute()}.
    *
    * <p>Callers should call {@link HttpResponse#disconnect} when the returned HTTP response object
    * is no longer needed. However, {@link HttpResponse#disconnect} does not have to be called if the
@@ -314,8 +319,8 @@ public class TokenRequest extends GenericData {
    * <p>To execute but parse the response in an alternate way, use {@link #executeUnparsed()}.
    *
    * <p>Default implementation calls {@link #executeUnparsed()} and then parses using {@link
-   * TokenResponse}. Subclasses may override to change the return type, but must still call {@link
-   * #executeUnparsed()}.
+   * com.google.api.client.auth.oauth2.TokenResponse TokenResponse}. Subclasses may override to
+   * change the return type, but must still call {@link #executeUnparsed()}.
    *
    * @return parsed successful access token response
    * @throws TokenResponseException for an error response

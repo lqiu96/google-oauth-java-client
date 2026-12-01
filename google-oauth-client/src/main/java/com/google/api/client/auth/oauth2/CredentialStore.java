@@ -23,8 +23,8 @@ import java.io.IOException;
  * OAuth 2.0 credential persistence store interface to provide a fully pluggable storage mechanism.
  *
  * <p>The user ID should be used as the primary key for storage, and the rest of the data consists
- * of the {@link Credential#getAccessToken access token}, {@link Credential#getRefreshToken refresh
- * token}, and {@link Credential#getExpirationTimeMilliseconds expiration time}.
+ * of the {@link Credential#getAccessToken access token}, {@link Credential#getRefreshToken()
+ * refresh token}, and {@link Credential#getExpirationTimeMilliseconds expiration time}.
  *
  * <p>Implementations should be thread safe.
  *

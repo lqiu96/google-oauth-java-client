@@ -83,9 +83,10 @@ public final class LocalServerReceiver implements VerificationCodeReceiver {
   private String failureLandingPageUrl;
 
   /**
-   * Constructor that starts the server on {@link #LOCALHOST} and an unused port.
+   * Constructor that starts the server on {@code "localhost"} and an unused port.
    *
-   * <p>Use {@link Builder} if you need to specify any of the optional parameters.
+   * <p>Use {@link LocalServerReceiver.Builder} if you need to specify any of the optional
+   * parameters.
    */
   public LocalServerReceiver() {
     this(LOCALHOST, -1, CALLBACK_PATH, null, null);

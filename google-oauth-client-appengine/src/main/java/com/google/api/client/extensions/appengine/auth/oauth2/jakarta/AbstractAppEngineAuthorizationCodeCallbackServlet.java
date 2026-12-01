@@ -77,6 +77,7 @@ import java.io.IOException;
  * "https://server.example.com/authorize").setCredentialStore(new AppEngineCredentialStore())
  * .build();
  * }
+ * }
  * }</pre>
  *
  * @since 1.36.0

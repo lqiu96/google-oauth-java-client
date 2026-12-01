@@ -77,6 +77,7 @@ import javax.servlet.http.HttpServletRequest;
  * "https://server.example.com/authorize").setCredentialStore(new AppEngineCredentialStore())
  * .build();
  * }
+ * }
  * }</pre>
  *
  * @since 1.7

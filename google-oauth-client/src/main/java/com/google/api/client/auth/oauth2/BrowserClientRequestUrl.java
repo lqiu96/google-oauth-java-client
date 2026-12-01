@@ -23,7 +23,7 @@ import java.util.Collections;
  * client using a scripting language such as JavaScript, as specified in <a
  * href="http://tools.ietf.org/html/rfc6749#section-4.2">Implicit Grant</a>.
  *
- * <p>The default for {@link #getResponseTypes()} is {@code "token"}.
+ * <p>The default for {@link AuthorizationRequestUrl#getResponseTypes()} is {@code "token"}.
  *
  * <p>Sample usage for a web application:
  *

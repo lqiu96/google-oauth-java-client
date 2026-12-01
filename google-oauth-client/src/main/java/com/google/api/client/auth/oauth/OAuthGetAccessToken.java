@@ -21,9 +21,10 @@ import com.google.api.client.util.Beta;
  * Generic OAuth 1.0a URL to request to exchange the temporary credentials token (or "request
  * token") for a long-lived credentials token (or "access token") from an authorization server.
  *
- * <p>Use {@link #execute()} to execute the request. The long-lived access token acquired with this
- * request is found in {@link OAuthCredentialsResponse#token} . This token must be stored. It may
- * then be used to authorize HTTP requests to protected resources by using {@link OAuthParameters}.
+ * <p>Use {@link AbstractOAuthGetToken#execute()} to execute the request. The long-lived access
+ * token acquired with this request is found in {@link OAuthCredentialsResponse#token} . This token
+ * must be stored. It may then be used to authorize HTTP requests to protected resources by using
+ * {@link OAuthParameters}.
  *
  * @since 1.0
  * @author Yaniv Inbar
@@ -33,7 +34,7 @@ public class OAuthGetAccessToken extends AbstractOAuthGetToken {
 
   /**
    * Required temporary token. It is retrieved from the {@link OAuthCredentialsResponse#token}
-   * returned from {@link OAuthGetTemporaryToken#execute()}.
+   * returned from {@link AbstractOAuthGetToken#execute()}.
    */
   public String temporaryToken;
 

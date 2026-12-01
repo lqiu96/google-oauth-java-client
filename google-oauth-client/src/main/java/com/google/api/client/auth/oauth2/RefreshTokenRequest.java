@@ -29,8 +29,8 @@ import java.util.Collection;
  * href="http://tools.ietf.org/html/rfc6749#section-6">Refreshing an Access Token</a>.
  *
  * <p>Use {@link Credential} to access protected resources from the resource server using the {@link
- * TokenResponse} returned by {@link #execute()}. On error, it will instead throw {@link
- * TokenResponseException}.
+ * com.google.api.client.auth.oauth2.TokenResponse TokenResponse} returned by {@link
+ * TokenRequest#execute()}. On error, it will instead throw {@link TokenResponseException}.
  *
  * <p>Sample usage:
  *

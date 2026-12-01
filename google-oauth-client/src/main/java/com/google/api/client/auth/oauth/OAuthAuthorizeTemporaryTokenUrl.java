@@ -24,7 +24,7 @@ import com.google.api.client.util.Key;
  * temporary token.
  *
  * <p>The {@link #temporaryToken} should be set from the {@link OAuthCredentialsResponse#token}
- * returned by {@link OAuthGetTemporaryToken#execute()}. Use {@link #build()} to build the
+ * returned by {@link AbstractOAuthGetToken#execute()}. Use {@link #build()} to build the
  * authorization URL. If a {@link OAuthGetTemporaryToken#callback} was specified, after the end user
  * grants the authorization, the authorization server will redirect to that callback URL. To parse
  * the response, use {@link OAuthCallbackUrl}.
@@ -38,7 +38,7 @@ public class OAuthAuthorizeTemporaryTokenUrl extends GenericUrl {
   /**
    * The temporary credentials token obtained from temporary credentials request in the
    * "oauth_token" parameter. It is found in the {@link OAuthCredentialsResponse#token} returned by
-   * {@link OAuthGetTemporaryToken#execute()}.
+   * {@link AbstractOAuthGetToken#execute()}.
    */
   @Key("oauth_token")
   public String temporaryToken;

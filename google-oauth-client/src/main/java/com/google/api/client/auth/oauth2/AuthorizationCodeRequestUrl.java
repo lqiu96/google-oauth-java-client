@@ -24,10 +24,10 @@ import java.util.Collections;
  * specified in <a href="http://tools.ietf.org/html/rfc6749#section-4.1">Authorization Code
  * Grant</a>.
  *
- * <p>The default for {@link #getResponseTypes()} is {@code "code"}. Use {@link
- * AuthorizationCodeResponseUrl} to parse the redirect response after the end user grants/denies the
- * request. Using the authorization code in this response, use {@link AuthorizationCodeTokenRequest}
- * to request the access token.
+ * <p>The default for {@link AuthorizationRequestUrl#getResponseTypes()} is {@code "code"}. Use
+ * {@link AuthorizationCodeResponseUrl} to parse the redirect response after the end user
+ * grants/denies the request. Using the authorization code in this response, use {@link
+ * AuthorizationCodeTokenRequest} to request the access token.
  *
  * <p>Sample usage for a web application:
  *

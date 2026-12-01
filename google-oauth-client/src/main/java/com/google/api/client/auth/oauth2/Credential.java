@@ -64,7 +64,7 @@ import java.util.logging.Logger;
  * }</pre>
  *
  * <p>If you need to persist the access token in a data store, use {@link DataStoreFactory} and
- * {@link Builder#addRefreshListener(CredentialRefreshListener)} with {@link
+ * {@link Credential.Builder#addRefreshListener(CredentialRefreshListener)} with {@link
  * DataStoreCredentialRefreshListener}.
  *
  * <p>If you have a custom request initializer, request execute interceptor, or unsuccessful
@@ -157,10 +157,10 @@ public class Credential
   /**
    * Constructor with the ability to access protected resources, but not refresh tokens.
    *
-   * <p>To use with the ability to refresh tokens, use {@link Builder}.
+   * <p>To use with the ability to refresh tokens, use {@link Credential.Builder}.
    *
    * @param method method of presenting the access token to the resource server (for example {@link
-   *     BearerToken.AuthorizationHeaderAccessMethod})
+   *     BearerToken#authorizationHeaderAccessMethod()})
    */
   public Credential(AccessMethod method) {
     this(new Builder(method));
@@ -188,7 +188,7 @@ public class Credential
    * if we are 1 minute away from expiration. If token server is unavailable, it will try to use the
    * access token even if has expired. If a 4xx error is encountered while refreshing the token,
    * {@link TokenResponseException} is thrown. If successful, it will call {@link #getMethod()} and
-   * {@link AccessMethod#intercept}.
+   * {@link Credential.AccessMethod#intercept(HttpRequest, String)}.
    *
    * <p>Subclasses may override.
    */
@@ -302,7 +302,7 @@ public class Credential
 
   /**
    * Return the method of presenting the access token to the resource server (for example {@link
-   * BearerToken.AuthorizationHeaderAccessMethod}).
+   * BearerToken#authorizationHeaderAccessMethod()}).
    */
   public final AccessMethod getMethod() {
     return method;
@@ -523,7 +523,7 @@ public class Credential
   /**
    * Executes a request for new credentials from the token server.
    *
-   * <p>The default implementation calls {@link RefreshTokenRequest#execute()} using the {@link
+   * <p>The default implementation calls {@link TokenRequest#execute()} using the {@link
    * #getTransport()}, {@link #getJsonFactory()}, {@link #getRequestInitializer()}, {@link
    * #getTokenServerEncodedUrl()}, {@link #getRefreshToken()}, and the {@link
    * #getClientAuthentication()}. If {@link #getRefreshToken()} is {@code null}, it instead returns
@@ -599,7 +599,7 @@ public class Credential
 
     /**
      * @param method method of presenting the access token to the resource server (for example
-     *     {@link BearerToken.AuthorizationHeaderAccessMethod})
+     *     {@link BearerToken#authorizationHeaderAccessMethod()})
      */
     public Builder(AccessMethod method) {
       this.method = Preconditions.checkNotNull(method);
@@ -612,7 +612,7 @@ public class Credential
 
     /**
      * Returns the method of presenting the access token to the resource server (for example {@link
-     * BearerToken.AuthorizationHeaderAccessMethod}).
+     * BearerToken#authorizationHeaderAccessMethod()}).
      */
     public final AccessMethod getMethod() {
       return method;

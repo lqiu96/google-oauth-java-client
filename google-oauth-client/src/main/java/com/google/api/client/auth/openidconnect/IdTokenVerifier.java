@@ -86,7 +86,7 @@ import java.util.logging.Logger;
  * https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation By default, method gets a
  * certificate from well-known location A request to certificate location is performed using {@link
  * com.google.api.client.http.javanet.NetHttpTransport} Either or both certificate location and
- * transport implementation can be overridden via {@link Builder}
+ * transport implementation can be overridden via {@link IdTokenVerifier.Builder}
  *
  * <pre>
  * IdTokenVerifier verifier = new IdTokenVerifier.Builder()
@@ -222,14 +222,15 @@ public class IdTokenVerifier {
    *       https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation. By default,
    *       method gets a certificate from well-known location. A request to certificate location is
    *       performed using {@link com.google.api.client.http.javanet.NetHttpTransport} Both
-   *       certificate location and transport implementation can be overridden via {@link Builder}
-   *       not recommended: this check can be disabled with OAUTH_CLIENT_SKIP_SIGNATURE environment
-   *       variable set to true. Use {@link #verifyPayload(IdToken)} instead.
+   *       certificate location and transport implementation can be overridden via {@link
+   *       IdTokenVerifier.Builder} not recommended: this check can be disabled with
+   *       OAUTH_CLIENT_SKIP_SIGNATURE environment variable set to true. Use {@link
+   *       #verifyPayload(IdToken)} instead.
    * </ul>
    *
    * Deprecated. This method returns false if network requests to get certificates fail. Use {@link
-   * IdTokenVerifier.verfyOrThrow(IdToken)} instead to differentiate between potentially retryable
-   * network errors and false verification results.
+   * #verifyOrThrow(IdToken)} instead to differentiate between potentially retryable network errors
+   * and false verification results.
    *
    * @param idToken ID token
    * @return {@code true} if verified successfully or {@code false} if failed
@@ -261,9 +262,9 @@ public class IdTokenVerifier {
    *       https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation. By default,
    *       method gets a certificate from well-known location. A request to certificate location is
    *       performed using {@link com.google.api.client.http.javanet.NetHttpTransport} Both
-   *       certificate location and transport implementation can be overridden via {@link Builder}
-   *       not recommended: this check can be disabled with OAUTH_CLIENT_SKIP_SIGNATURE environment
-   *       variable set to true.
+   *       certificate location and transport implementation can be overridden via {@link
+   *       IdTokenVerifier.Builder} not recommended: this check can be disabled with
+   *       OAUTH_CLIENT_SKIP_SIGNATURE environment variable set to true.
    * </ul>
    *
    * <p>Overriding is allowed, but it must call the super implementation.
@@ -504,7 +505,7 @@ public class IdTokenVerifier {
 
     /**
      * Sets the seconds of time skew to accept when verifying time (default is {@link
-     * #DEFAULT_TIME_SKEW_SECONDS}).
+     * IdTokenVerifier#DEFAULT_TIME_SKEW_SECONDS}).
      *
      * <p>It must be greater or equal to zero.
      *

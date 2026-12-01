@@ -41,6 +41,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * servlet, they will be redirected in the browser to an authorization page. Next, they will be
  * redirected back to your site at the redirect URI selected in {@link
  * #getRedirectUri(HttpServletRequest)}. The servlet to process that should extend {@link
+ * com.google.api.client.extensions.servlet.auth.oauth2.jakarta.AbstractAuthorizationCodeCallbackServlet
  * AbstractAuthorizationCodeCallbackServlet}, which should redirect back to this servlet on success.
  *
  * <p>Although this implementation is thread-safe, it can only process one request at a time. For a

@@ -418,7 +418,7 @@ public class AuthorizationCodeFlow {
 
   /**
    * Listener for a created credential after a successful token response in {@link
-   * #createAndStoreCredential}.
+   * AuthorizationCodeFlow#createAndStoreCredential(TokenResponse, String)}.
    *
    * @since 1.14
    */
@@ -426,7 +426,7 @@ public class AuthorizationCodeFlow {
 
     /**
      * Notifies of a created credential after a successful token response in {@link
-     * #createAndStoreCredential}.
+     * AuthorizationCodeFlow#createAndStoreCredential(TokenResponse, String)}.
      *
      * <p>Typical use is to parse additional fields from the credential created, such as an ID
      * token.

@@ -32,6 +32,7 @@ import javax.servlet.http.HttpServletResponse;
  *
  * <p>This is designed to simplify the flow in which an end-user authorizes your web application to
  * access their protected data. The main servlet class extends {@link
+ * com.google.api.client.extensions.servlet.auth.oauth2.AbstractAuthorizationCodeServlet
  * AbstractAuthorizationCodeServlet} which if the end-user credentials are not found, will redirect
  * the end-user to an authorization page. If the end-user grants authorization, they will be
  * redirected to this servlet that extends {@link AbstractAuthorizationCodeCallbackServlet} and the

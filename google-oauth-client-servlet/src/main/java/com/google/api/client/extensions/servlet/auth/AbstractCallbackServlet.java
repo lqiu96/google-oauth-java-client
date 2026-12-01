@@ -31,9 +31,10 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * {@link Beta} <br>
- * Callback that will retrieve and complete a {@link ThreeLeggedFlow} when redirected to by a token
- * server or service provider. Developer should subclass to provide the necessary information
- * tailored to their specific use case.
+ * Callback that will retrieve and complete a {@link
+ * com.google.api.client.extensions.auth.helpers.ThreeLeggedFlow ThreeLeggedFlow} when redirected to
+ * by a token server or service provider. Developer should subclass to provide the necessary
+ * information tailored to their specific use case.
  *
  * <p>Warning: starting with version 1.7, usage of this for OAuth 2.0 is deprecated. Instead use
  * {@link
